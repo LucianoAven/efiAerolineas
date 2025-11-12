@@ -1,10 +1,11 @@
-
-from typing import Optional
-
+from typing import Optional, List
 from aerolinea.models import Asiento, Avion
 
 class AsientoRepository:
-
+    """
+    Repository para manejar operaciones de base de datos de Asientos
+    """
+    
     @staticmethod
     def create(
         avion_id: Avion, 
@@ -96,3 +97,34 @@ class AsientoRepository:
         Obtener asientos por tipo.
         """
         return Asiento.objects.filter(tipo=tipo)
+
+    @staticmethod
+    def get_disponibles_por_avion(avion_id: int) -> List[Asiento]:
+        """
+        Obtener asientos disponibles de un avión.
+        """
+        return Asiento.objects.filter(avion_id=avion_id, estado='disponible')
+    
+    @staticmethod
+    def update_estado(asiento_id: int, nuevo_estado: str) -> bool:
+        """
+        Actualizar el estado de un asiento.
+        """
+        try:
+            asiento = Asiento.objects.get(id=asiento_id)
+            asiento.estado = nuevo_estado
+            asiento.save()
+            return True
+        except Asiento.DoesNotExist:
+            return False
+    
+    @staticmethod
+    def is_disponible(asiento_id: int) -> bool:
+        """
+        Verificar si un asiento está disponible.
+        """
+        try:
+            asiento = Asiento.objects.get(id=asiento_id)
+            return asiento.estado == 'disponible'
+        except Asiento.DoesNotExist:
+            return False

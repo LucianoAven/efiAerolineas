@@ -1,17 +1,19 @@
-from typing import Optional
+from typing import Optional, List
+from django.db.models import QuerySet
 from aerolinea.models import Reserva, Vuelo, Pasajero, Asiento
 
 class ReservaRepository:
     """
-    Clase que se conecta con la base de datos para manejar reservas
+    Repository para manejar operaciones de base de datos de Reservas
     """
+    
     @staticmethod
     def create(
         vuelo_id: Vuelo,
         pasajero_id: Pasajero,
         asiento_id: Asiento,
         estado: str,
-        fecha_reserva: str,
+        fecha_reserva,
         precio: float,
         codigo_reserva: str
     ) -> Reserva:
@@ -113,8 +115,22 @@ class ReservaRepository:
         return Reserva.objects.filter(vuelo_id=vuelo_id)
     
     @staticmethod
-    def get_by_estado(estado: str) -> list[Reserva]:
+    def get_by_estado(estado: str) -> List[Reserva]:
         """
         Obtener reservas por estado.
         """
         return Reserva.objects.filter(estado=estado)
+    
+    @staticmethod
+    def exists_reserva_pasajero_vuelo(vuelo_id: int, pasajero_id: int) -> bool:
+        """
+        Verificar si ya existe una reserva para un pasajero en un vuelo específico.
+        """
+        return Reserva.objects.filter(vuelo_id=vuelo_id, pasajero_id=pasajero_id).exists()
+    
+    @staticmethod
+    def count_reservas_vuelo(vuelo_id: int) -> int:
+        """
+        Contar reservas de un vuelo.
+        """
+        return Reserva.objects.filter(vuelo_id=vuelo_id).count()

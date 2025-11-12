@@ -1,9 +1,12 @@
 
-from typing import Optional
+from typing import Optional, List
 from aerolinea.models import Asiento, Avion
-from repositories.asiento import AsientoRepository
+from aerolinea.repositories.asiento import AsientoRepository
 
 class AsientoService:
+    """
+    Service simple para gestionar asientos.
+    """
 
     @staticmethod
     def crear_asiento(
@@ -22,6 +25,13 @@ class AsientoService:
             tipo=tipo,
             estado=estado
         )
+
+    @staticmethod
+    def obtener_asientos_por_avion(avion_id: int) -> List[Asiento]:
+        """
+        Obtener todos los asientos de un avión ordenados.
+        """
+        return AsientoRepository.get_by_avion(avion_id)
 
     @staticmethod
     def eliminar_asiento(asiento_id: int) -> bool:

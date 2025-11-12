@@ -1,10 +1,10 @@
-from typing import Optional
+from typing import Optional, List
 from aerolinea.models import Boleto, Reserva
 
 
 class BoletoRepository:
     """
-    Clase que se conecta con la base de datos para manejar boletos
+    Repository para manejar operaciones de base de datos de Boletos
     """
     @staticmethod
     def create(
@@ -103,3 +103,11 @@ class BoletoRepository:
         Obtener boletos por estado.
         """
         return Boleto.objects.filter(estado=estado)
+
+
+    @staticmethod
+    def exists_boleto_for_reserva(reserva_id: int) -> bool:
+        """
+        Verificar si ya existe un boleto para una reserva específica.
+        """
+        return Boleto.objects.filter(reserva_id=reserva_id).exists()

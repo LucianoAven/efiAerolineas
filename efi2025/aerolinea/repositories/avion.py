@@ -23,16 +23,23 @@ class AvionRepository:
     @staticmethod
     def delete(avion_id) -> bool:
         try:
-            Avion.objects.get(id=avion_id).delete()
+            avion = Avion.objects.get(id=avion_id)
+            avion.delete()
+            return True
         except Avion.DoesNotExist:
             raise ValueError("El avion no existe")
    
    
     @staticmethod
-    def update(avion: Avion, capacidad: int, filas: int, columnas: int) -> Avion:
-        avion.capacidad = capacidad
-        avion.filas = filas
-        avion.columnas = columnas
+    def update(avion: Avion, modelo: str = None, capacidad: int = None, filas: int = None, columnas: int = None) -> Avion:
+        if modelo is not None:
+            avion.modelo = modelo
+        if capacidad is not None:
+            avion.capacidad = capacidad
+        if filas is not None:
+            avion.filas = filas
+        if columnas is not None:
+            avion.columnas = columnas
         avion.save()
 
         return avion

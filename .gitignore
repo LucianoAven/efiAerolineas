@@ -1,0 +1,215 @@
+# ===================================
+# EFI Aerolíneas - Django Project
+# ===================================
+
+# Python
+# --------
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Django
+# --------
+# Base de datos local
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+
+# Archivos de migración generados automáticamente (mantener solo inicial)
+# aerolinea/migrations/00*.py
+# !aerolinea/migrations/__init__.py
+# !aerolinea/migrations/0001_initial.py
+
+# Archivos estáticos y media
+/static/
+/staticfiles/
+/media/
+collected_static/
+
+# Configuración sensible
+.env
+.env.local
+.env.development
+.env.production
+local_settings.py
+secrets.json
+
+# Logs de Django
+*.log
+logs/
+django.log
+
+# Entornos Virtuales
+# -------------------
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+.ENV/
+
+# IDEs y Editores
+# ----------------
+# PyCharm
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+
+# Sistema Operativo
+# ------------------
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# Archivos temporales
+.tmp/
+*.tmp
+*.temp
+
+# API y Documentación
+# --------------------
+# Archivos de esquema generados
+schema.yml
+schema.json
+
+# Postman collections (opcional, comentar si se quieren versionar)
+# *.postman_collection.json
+# *.postman_environment.json
+
+# Testing
+# --------
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+cover/
+htmlcov/
+.hypothesis/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Traduciiones compiladas
+# ------------------------
+*.mo
+*.pot
+
+# Celery
+# -------
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Frontend (si se agrega en el futuro)
+# -------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+
+# Archivos de configuración de desarrollo
+# ----------------------------------------
+.python-version
+.tool-versions
+
+# Backups
+# --------
+*.bak
+*.backup
+backup/
+
+# Archivos específicos del proyecto
+# -----------------------------------
+# Archivos de configuración local personalizados
+local_config.py
+dev_settings.py
+
+# Dumps de base de datos
+*.dump
+*.sql
+
+# Certificados SSL (si se usan)
+*.key
+*.crt
+*.pem

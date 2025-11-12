@@ -17,6 +17,7 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import include, path
+from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 from django.conf.urls.i18n import i18n_patterns
 from django.views.i18n import set_language
@@ -27,4 +28,12 @@ urlpatterns = [
     path('aerolinea/', include('aerolinea.urls')),
     path('', include('home.urls')),
     path('set_language', set_language, name="set_language"),
+
+    path('api-auth/', include('rest_framework.urls')),
+    path('api/', include('api.urls')),
+
+    # URLs de drf_spectacular
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/schema/swagger-ui/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+    path('api/schema/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),    
 ]

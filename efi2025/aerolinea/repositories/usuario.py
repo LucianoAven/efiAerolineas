@@ -1,5 +1,5 @@
 from typing import Optional
-from aerolinea.models import Usuario
+from django.contrib.auth.models import User
 
 class UsuarioRepository:
     """
@@ -10,92 +10,97 @@ class UsuarioRepository:
         username: str,
         password: str,
         email: str,
-        rol: str
-    ) -> Usuario:
+        first_name: str = "",
+        last_name: str = ""
+    ) -> User:
         """
-        Crear un nuevo usuario.
+        Crear un nuevo usuario usando Django User.
         """
-        return Usuario.objects.create(
+        return User.objects.create_user(
             username=username,
             password=password,
             email=email,
-            rol=rol
+            first_name=first_name,
+            last_name=last_name
         )
     
     @staticmethod
-    def delete(usuario: Usuario) -> bool:
+    def delete(usuario: User) -> bool:
         """
         Eliminar un usuario.
         """
         try:
             usuario.delete()
             return True
-        except Usuario.DoesNotExist:
+        except User.DoesNotExist:
             raise ValueError("No se encontró el usuario")
 
     @staticmethod
     def update(
-        usuario: Usuario,
+        usuario: User,
         username: str = None,
         password: str = None,
         email: str = None,
-        rol: str = None
-    ) -> Usuario:
+        first_name: str = None,
+        last_name: str = None
+    ) -> User:
         """
-        Actualizar un usuario
+        Actualizar un usuario (adaptado para Django User)
         """
         if username is not None:
             usuario.username = username
         if password is not None:
-            usuario.password = password
+            usuario.set_password(password)  # Usar set_password para hash
         if email is not None:
             usuario.email = email
-        if rol is not None:
-            usuario.rol = rol
+        if first_name is not None:
+            usuario.first_name = first_name
+        if last_name is not None:
+            usuario.last_name = last_name
             
         usuario.save()
         return usuario
 
     @staticmethod
-    def get_all() -> list[Usuario]:
+    def get_all() -> list[User]:
         """
         Obtener todos los usuarios.
         """
-        return Usuario.objects.all()
+        return list(User.objects.all())
     
     @staticmethod
-    def get_by_id(usuario_id: int) -> Optional[Usuario]:
+    def get_by_id(usuario_id: int) -> Optional[User]:
         """
         Obtener un usuario mediante su id.
         """
         try:
-            return Usuario.objects.get(id=usuario_id)
-        except Usuario.DoesNotExist:
+            return User.objects.get(id=usuario_id)
+        except User.DoesNotExist:
             return None    
 
     @staticmethod
-    def get_by_username(username: str) -> Optional[Usuario]:
+    def get_by_username(username: str) -> Optional[User]:
         """
         Obtener usuario por nombre de usuario.
         """
         try:
-            return Usuario.objects.get(username=username)
-        except Usuario.DoesNotExist:
+            return User.objects.get(username=username)
+        except User.DoesNotExist:
             return None
     
     @staticmethod
-    def get_by_email(email: str) -> Optional[Usuario]:
+    def get_by_email(email: str) -> Optional[User]:
         """
         Obtener usuario por email.
         """
         try:
-            return Usuario.objects.get(email=email)
-        except Usuario.DoesNotExist:
+            return User.objects.get(email=email)
+        except User.DoesNotExist:
             return None
     
     @staticmethod
-    def get_by_rol(rol: str) -> list[Usuario]:
+    def get_by_staff_status(is_staff: bool) -> list[User]:
         """
-        Obtener usuarios por rol.
+        Obtener usuarios por status de staff (adaptado para Django User).
         """
-        return Usuario.objects.filter(rol=rol)
+        return list(User.objects.filter(is_staff=is_staff))

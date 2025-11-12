@@ -40,10 +40,16 @@ INSTALLED_APPS = [
 
     ## Aplicacion de terceros
     'simple_history',
+    'django_filters',
+    'drf_spectacular',
 
     ## Aplicacion propias
     'aerolinea',
     'home',
+
+    # API
+    'rest_framework',
+    'api'
 ]
 
 MIDDLEWARE = [
@@ -153,3 +159,36 @@ EMAIL_HOST = 'sandbox.smtp.mailtrap.io'
 EMAIL_HOST_USER = '9865700a8497e8'
 EMAIL_HOST_PASSWORD = '13066c988ca5da'
 EMAIL_PORT = '2525'
+
+REST_FRAMEWORK = {
+    # Use Django's standard `django.contrib.auth` permissions,
+    # or allow read-only access for unauthenticated users.
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny',
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 2,
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'EFI Aerolinea API',
+    'DESCRIPTION': 'API para la gestion de una aerolinea',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'COMPONENT_SPLIT_REQUEST': True,
+    'SCHEMA_PATH_PREFIX': '/api/',
+    'SERVE_PERMISSIONS': ['rest_framework.permissions.AllowAny'],
+    'SECURITY_SCHEMES': {
+        'Bearer': {
+            'type': 'http',
+            'scheme': 'bearer',
+            'bearerFormat': 'Token'
+        }
+    }
+}
+
+VALID_TOKENS = [
+    "token-valido-1234",
+    "777777"
+]

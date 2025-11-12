@@ -35,7 +35,7 @@ class Vuelo(models.Model):
     precio_base = models.DecimalField(max_digits=10, decimal_places=2)
 
     def __str__(self):
-        return self.destino
+        return f"{self.destino} - {self.avion_id.modelo}"
 
 
 class Pasajero(models.Model):
@@ -54,7 +54,7 @@ class Pasajero(models.Model):
     history = HistoricalRecords()
 
     def __str__(self):
-        return self.nombre
+        return f"{self.nombre} - {self.tipo_documento} {self.documento}"
 
 
 class Asiento(models.Model):
@@ -83,7 +83,7 @@ class Asiento(models.Model):
     )
 
     def __str__(self):
-        return f"Asiento {self.numero} - {self.estado}"
+        return f"Asiento {self.numero} - {self.estado} - {self.avion_id.modelo}"
 
 
     
@@ -117,7 +117,7 @@ class Reserva(models.Model):
     history = HistoricalRecords()
 
     def __str__(self):
-        return f"Reserva {self.codigo_reserva} - Pasajero {self.pasajero_id.nombre}"
+        return f"Reserva {self.codigo_reserva} - Pasajero {self.pasajero_id.nombre} - {self.estado}"
 
     class Meta:
         unique_together = [

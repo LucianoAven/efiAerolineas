@@ -1,9 +1,11 @@
-
-from typing import Optional
+from typing import Optional, List
 from aerolinea.models import Pasajero
-from repositories.pasajero import PasajeroRepository
+from aerolinea.repositories.pasajero import PasajeroRepository
 
 class PasajeroService:
+    """
+    Service para manejar la lógica de negocio de Pasajeros
+    """
 
     @staticmethod
     def crear_pasajero(nombre: str, documento: int, email: str, telefono: str, fecha_nacimiento: str, tipo_documento: str) -> Pasajero:
@@ -42,6 +44,9 @@ class PasajeroService:
 
     @staticmethod
     def obtener_pasajero(pasajero_id: int) -> Optional[Pasajero]:
+        """
+        Obtener un pasajero por ID.
+        """
         return PasajeroRepository.get_by_id(pasajero_id)
 
     @staticmethod
@@ -49,8 +54,12 @@ class PasajeroService:
         return PasajeroRepository.get_all()
 
     @staticmethod
-    def buscar_por_nombre(nombre: str) -> list[Pasajero]:
+    def buscar_por_nombre(nombre: str) -> List[Pasajero]:
         return PasajeroRepository.search_by_nombre(nombre)
+
+    @staticmethod
+    def obtener_pasajero(pasajero_id: int) -> Optional[Pasajero]:
+        return PasajeroRepository.get_by_id(pasajero_id)
 
     @staticmethod
     def obtener_por_email(email: str) -> Optional[Pasajero]:

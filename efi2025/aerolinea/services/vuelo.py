@@ -1,12 +1,12 @@
 
-from typing import Optional
+from typing import Optional, List
 from aerolinea.models import Vuelo, Avion
-from repositories.vuelo import VueloRepository
+from aerolinea.repositories.vuelo import VueloRepository
 
 
 class VueloService:
     """
-    Servicio para gestionar los vuelos.
+    Service simple para gestionar vuelos.
     """
 
     @staticmethod
